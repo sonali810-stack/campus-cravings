@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Campus Cravings — Next.js + Tailwind CSS Migration
 
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Project Location
+```
+c:\Users\sonal\Downloads\campus-cravings-project-main\campus-cravings\
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ▶️ Run the app
+```bash
+cd campus-cravings
+npm run dev
+```
+Open **http://localhost:3000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ✅ What was done
 
-## Learn More
+### Tech Stack Migration
+| Before | After |
+|--------|-------|
+| Plain HTML/CSS/JS | **Next.js 16 (App Router)** |
+| Vanilla CSS | **Tailwind CSS v4** |
+| CDN Firebase scripts | **Firebase SDK v10 (npm)** |
+| Bootstrap | Removed — custom design system |
+| Multiple HTML files | Proper Next.js pages/routing |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 New Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+campus-cravings/
+├── app/
+│   ├── page.tsx          → Home page
+│   ├── menu/page.tsx     → Menu + Cart (Firebase RT DB)
+│   ├── login/page.tsx    → Login (Email + Google)
+│   ├── signup/page.tsx   → Signup
+│   ├── about/page.tsx    → About Us
+│   ├── contact/page.tsx  → Contact Us
+│   ├── gallery/page.tsx  → Photo Gallery
+│   ├── layout.tsx        → Root layout
+│   └── globals.css       → Global styles + custom animations
+├── components/
+│   ├── Navbar.tsx        → Responsive nav with auth state
+│   └── Footer.tsx        → Footer with links
+├── lib/
+│   └── firebase.ts       → Firebase config (Auth + RT DB)
+└── public/               → All food images copied over
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔥 Firebase Integration
+- **Auth**: Email/Password + Google Sign-In
+- **Realtime DB**: Menu items fetched live, Cart persisted to Firebase
+- Firebase Config ID: `campus-cravings-c4327`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🎨 UI Enhancements
+- **Dark mode** premium design (#0a0a0a background)
+- **Glassmorphism** cards throughout
+- **Orange gradient** accent color system
+- **Smooth animations**: float, fadeInUp, shimmer, pulse-glow
+- **Real food images** from original project used in menu & gallery
+- **Responsive** navbar with hamburger menu
+- **Password strength** indicator on signup
+- **Cart drawer** with Firebase-synced items
+- **Gallery lightbox** modal
+- **Contact form** with validation

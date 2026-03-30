@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ════════════════════════════════════════
+   THEME VARIABLES — must be in @layer base
+   so they cascade correctly with Tailwind
+════════════════════════════════════════ */
+@layer base {
+
+  /* ── Dark (default) ── */
+  :root,
+  html[data-theme="dark"],
+  body[data-theme="dark"] {
+    --bg:          #0a0a0a;
+    --bg2:         #111111;
+    --bg3:         #1a1a1a;
+    --bg4:         #242424;
+    --text:        #f9fafb;
+    --text-muted:  #9ca3af;
+    --text-dim:    #6b7280;
+    --border:      rgba(255,255,255,0.09);
+    --glass-bg:        rgba(255,255,255,0.05);
+    --glass-border:    rgba(255,255,255,0.09);
+    --glass-orange-bg: rgba(249,115,22,0.10);
+    --glass-orange-br: rgba(249,115,22,0.22);
+    --card-hover-shadow: 0 16px 40px rgba(249,115,22,0.18);
+    --input-bg:    rgba(255,255,255,0.05);
+  }
+
+  /* ── Light ── */
+  html[data-theme="light"],
+  body[data-theme="light"] {
+    --bg:          #f4f4f5;
+    --bg2:         #ffffff;
+    --bg3:         #e4e4e7;
+    --bg4:         #d4d4d8;
+    --text:        #18181b;
+    --text-muted:  #52525b;
+    --text-dim:    #71717a;
+    --border:      rgba(0,0,0,0.08);
+    --glass-bg:        rgba(255,255,255,0.80);
+    --glass-border:    rgba(0,0,0,0.09);
+    --glass-orange-bg: rgba(249,115,22,0.07);
+    --glass-orange-br: rgba(249,115,22,0.22);
+    --card-hover-shadow: 0 12px 32px rgba(249,115,22,0.15);
+    --input-bg:    rgba(0,0,0,0.04);
+  }
+
+  /* ── Base element styles ── */
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::-webkit-scrollbar       { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 4px; }
+
+  a { text-decoration: none; }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ════════════════════════════
+   KEYFRAMES (outside layers)
+════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0);     }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 16px rgba(249,115,22,0.3);  }
+  50%       { box-shadow: 0 0 36px rgba(249,115,22,0.65); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ════════════════════════════
+   COMPONENTS
+════════════════════════════ */
+@layer components {
+
+  /* Page root — replaces bg-[#0a0a0a] on every page */
+  .page-bg {
+    background-color: var(--bg) !important;
+    color: var(--text);
+    min-height: 100vh;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border) !important;
+    transition: background 0.35s ease, border-color 0.35s ease;
+  }
+
+  .glass-orange {
+    background: var(--glass-orange-bg) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-orange-br) !important;
+    transition: background 0.35s ease;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #f97316 0%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Fire gradient bg */
+  .fire-bg {
+    background: linear-gradient(135deg, #f97316 0%, #ef4444 60%, #ec4899 100%);
+  }
+
+  /* Primary button */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 0.75rem 1.75rem;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    white-space: nowrap;
+  }
+  .btn-primary:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 28px rgba(249,115,22,0.45);
+  }
+
+  /* Card hover lift */
+  .card-hover {
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-hover-shadow);
+  }
+
+  /* Shimmer skeleton */
+  .shimmer {
+    background: linear-gradient(90deg, var(--bg3) 25%, var(--bg4) 50%, var(--bg3) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ════════════════════════════
+   UTILITIES
+════════════════════════════ */
+@layer utilities {
+  .animate-fade-in-up { animation: fadeInUp 0.55s ease-out both; }
+  .animate-float      { animation: float 3.2s ease-in-out infinite; }
+  .animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
 }
+
+/* ════════════════════════════
+   LIGHT MODE — force text colour
+   on elements with dark Tailwind classes
+════════════════════════════ */
+html[data-theme="light"] .text-gray-400 { color: var(--text-muted) !important; }
+html[data-theme="light"] .text-gray-500 { color: var(--text-dim)   !important; }
+html[data-theme="light"] .text-white    { color: var(--text)        !important; }
+
+/* Theme toggle spin */
+.theme-toggle { transition: transform 0.35s ease, background 0.25s ease; }
+.theme-toggle:hover { transform: rotate(22deg) scale(1.12); }
